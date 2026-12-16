@@ -126,7 +126,7 @@ h1 {
 h1 span { font-size: 1.12em; }
 .cover p { max-width: min(44vw, 46ch); font-size: 1.06rem; margin: 16px 0 0; }
 .cover .tile { margin-top: 16px; transform: skew(-6deg); }
-[data-page="watch"] .cover { padding-block: 18px; }
+[data-page="watch"] .cover { padding-block: 10px; }
 
 /* Keep the guide banner compact without limiting text growth. */
 @media (min-width: 761px) {
@@ -157,43 +157,125 @@ h1 span { font-size: 1.12em; }
   [data-page="home"] h1 br { display: none; }
   [data-page="home"] h1 span { display: inline-block; margin-left: .16em; }
 }
-/* Static preview. The transport symbols are decorative. */
+/* Watch media deck */
+[data-page="watch"] h1 { font-size: clamp(2.25rem, 3.8vw, 3rem); }
+[data-page="watch"] .cover p { max-width: 34ch; font-size: 1rem; }
 .player {
-  width: min(100%, 320px);
-  padding: 5px;
-  background: linear-gradient(#f0f2f8, #b9bfcc);
-  color: var(--ink);
-  border: 3px outset #e3e7ef;
-  box-shadow: 4px 4px var(--ink);
-  font: bold .8rem/1.4 Tahoma, Arial, sans-serif;
+  width: min(100%, 640px);
+  min-width: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  background: linear-gradient(#626c7a, #323a47 34%, #454e5a);
+  color: #f6f6f1;
+  border: 2px solid #101724;
+  border-radius: 10px;
+  box-shadow: inset 1px 2px #abb3be, inset -2px -2px #222936, 4px 4px #11172acc;
+  font: bold .81rem/1.4 Tahoma, Arial, sans-serif;
 }
 .player-title, .player-status {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 6px;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: .73rem;
 }
-.player-title { background: #243566; color: white; }
+.player-title {
+  background: linear-gradient(#303b50, #182236);
+  padding: 5px 9px;
+  border-radius: 5px 5px 0 0;
+  border-bottom: 1px solid #828b99;
+}
+.player-title span { color: #9edbe1; }
+.player-title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc456;
+  box-shadow: 0 0 0 2px #101724;
+}
 .player-title::after {
   content: "";
   flex: 1;
-  height: 9px;
-  background: repeating-linear-gradient(#91a6d8 0 1px, transparent 1px 4px);
+  height: 10px;
+  background: repeating-linear-gradient(115deg, #687387 0 3px, transparent 3px 6px);
+}
+.player-body {
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-block: 7px;
+}
+.player-window, .player-meta {
+  border: 1px solid #121722;
+  box-shadow: inset 2px 2px 3px #080c14, 1px 1px #828c9a;
+  border-radius: 4px;
 }
 .player-window {
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
-  margin-block: 5px;
-  background: #121929;
-  color: white;
-  border: 3px inset #cad1df;
+  background: linear-gradient(155deg, #263043, #161f2d 48%, #101722 48%);
+  text-align: center;
 }
-.player-status {
-  justify-content: space-between;
+.player-window svg {
+  position: static;
+  display: block;
+  width: 132px;
+  height: auto;
+  max-width: 90%;
+  margin: 0 auto 10px;
+  filter: none;
+}
+.player-info { padding-right: 6px; color: #cdd8e6; }
+.player-info span, .player-meta dt {
+  text-transform: uppercase;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  color: #a8dfe6;
+}
+.player-info strong {
+  display: block;
+  color: white;
+  font-size: 1.18rem;
+  line-height: 1.2;
+  margin: 5px 0;
+}
+.player-meta {
+  display: flex;
   flex-wrap: wrap;
-  border: 1px inset white;
-  font-size: .75rem;
+  gap: 5px 16px;
+  margin: 0;
+  padding: 7px 10px;
+  background: #202939;
+}
+.player-meta div { display: flex; align-items: baseline; gap: 5px; }
+.player-meta dd { margin: 0; }
+.player-meta dd::first-letter { text-transform: uppercase; }
+.player-meta [data-field="cost"] { color: #a6e4b1; }
+.player-status { flex-wrap: wrap; margin-top: 8px; }
+.player-status span {
+  padding: 4px 12px;
+  color: #20293a;
+  background: linear-gradient(#e1e4e8, #a2adbc);
+  border: 1px solid #151d2a;
+  box-shadow: inset 1px 1px white, inset -1px -1px #737e8c;
+  border-radius: 4px;
+}
+.player-status::after {
+  content: "";
+  margin-left: auto;
+  width: 18%;
+  height: 13px;
+  background: repeating-linear-gradient(90deg, #222935 0 2px, #65707f 2px 3px, transparent 3px 6px);
+}
+@container (max-width: 440px) {
+  .player-body { grid-template-columns: 1fr; gap: 6px; }
+  .player-status span { flex: auto; padding-inline: 4px; text-align: center; }
+  .player-status::after { display: none; }
 }
 .section-title { margin: 24px 0 14px; gap: 10px; }
 .section-title::after {

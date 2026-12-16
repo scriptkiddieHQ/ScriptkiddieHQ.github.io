@@ -16,12 +16,35 @@
         <h1>Watch<span>.</span></h1>
         <p>Free cybersecurity videos and playlists. Choose a topic to find the suggested resource on YouTube.</p>
       </div>
-      <aside class="player" aria-label="Media player preview">
-        <div class="player-title">Script Kiddie Player</div>
-        <div class="player-window">Playback coming soon</div>
-        <div class="player-status">
-          <span aria-hidden="true">◀◀　▶　■　▶▶</span>
-          <span>Watch on YouTube for now</span>
+      <aside class="player" aria-label="Script Kiddie media deck preview" hidden>
+        <div class="player-title">SCRIPT KIDDIE <span>// MEDIA DECK</span></div>
+        <div class="player-body">
+          <div class="player-window">
+            <div>
+              <svg viewBox="0 0 132 44" aria-hidden="true" fill="none" stroke-width="7">
+                <path stroke="#87cfd6" d="M6 42V32M16 42V23M26 42V14M36 42V26M46 42V20M56 42V8M66 42V2M76 42V14M86 42V24M96 42V18M106 42V10M116 42V28M126 42V34"/>
+                <path stroke="#ffc456" d="M56 12V8M66 8V2M106 14V10"/>
+                <path stroke="#101722" stroke-width="2" d="M0 6H132M0 12H132M0 18H132M0 24H132M0 30H132M0 36H132"/>
+              </svg>
+              Playback coming soon
+            </div>
+          </div>
+          <div class="player-info">
+            <span>Featured preview</span>
+            <strong data-field="title"></strong>
+            <div data-field="creator"></div>
+          </div>
+        </div>
+        <dl class="player-meta">
+          <div><dt>Category</dt><dd data-field="category"></dd></div>
+          <div><dt>Difficulty</dt><dd data-field="difficulty"></dd></div>
+          <div><dt>Runtime</dt><dd data-field="runtime"></dd></div>
+          <div><dt>Cost</dt><dd data-field="cost"></dd></div>
+          <div><dt>Topics</dt><dd data-field="topics"></dd></div>
+        </dl>
+        <!-- Reserved for future resource and path relationships. -->
+        <div class="player-status" aria-hidden="true">
+          <span>Next</span><span>Practice</span><span>Part of path</span>
         </div>
       </aside>
     </div>

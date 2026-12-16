@@ -82,6 +82,18 @@ function resourceCard(resource, index) {
   return card;
 }
 
+function renderMediaDeck(deck, resource) {
+  const fields = {
+    ...resource,
+    runtime: resource.estimated_minutes == null ? "Not listed" : resource.estimated_minutes + " min",
+    topics: resource.topics.join(", ")
+  };
+  for (const element of deck.querySelectorAll("[data-field]")) {
+    element.textContent = fields[element.dataset.field];
+  }
+  deck.hidden = false;
+}
+
 async function loadResources() {
   const grid = document.querySelector(".cards");
   try {
@@ -90,6 +102,8 @@ async function loadResources() {
     const resources = await response.json();
     const picks = home ? resources.slice(0, 3) : resources;
     grid.replaceChildren(...picks.map(resourceCard));
+    const deck = document.querySelector(".player");
+    if (deck && picks.length) renderMediaDeck(deck, picks[0]);
   } catch (error) {
     grid.textContent = location.protocol === "file:"
       ? "Preview this site through a local web server to load the video picks."
