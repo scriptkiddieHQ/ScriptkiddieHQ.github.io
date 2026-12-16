@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Packets, Routing & Reliability",
+    "creator": "Code.org",
+    "topic": "Networking",
+    "level": "Beginner",
+    "type": "Video",
+    "description": "Follow a message across the internet and see how missing packets get sent again."
+  },
+  {
+    "title": "Encryption & Public Keys",
+    "creator": "Code.org",
+    "topic": "Cryptography",
+    "level": "Beginner",
+    "type": "Video",
+    "description": "See how two people can exchange private messages without first sharing a secret."
+  },
+  {
+    "title": "How to Choose a Password",
+    "creator": "Computerphile",
+    "topic": "Privacy",
+    "level": "Beginner",
+    "type": "Video",
+    "description": "Learn why predictable substitutions weaken passwords and how to choose a stronger one."
+  },
+  {
+    "title": "Computer Science",
+    "creator": "Crash Course",
+    "topic": "Foundations",
+    "level": "Beginner",
+    "type": "Playlist",
+    "description": "Trace the building blocks of computers from logic gates to operating systems and networks."
+  }
+]
