@@ -1,7 +1,38 @@
 const home = document.body.dataset.page === "home";
 document.querySelector("header").innerHTML = `
   <div class="masthead">
-    <a class="brand" href="index.html">Script <span>Kiddie</span></a>
+    <a class="brand" href="index.html" aria-label="Script Kiddie home">
+      <svg viewBox="0 0 494 72" aria-hidden="true">
+        <defs>
+          <g id="wordmark" fill-rule="evenodd">
+            <!-- SCRIPT -->
+            <path fill="white" d="
+              M8 0H36V12H14V20H29L36 27V44L28 52H0V40H22V32H7L0 25V8Z
+              M49 0H77V13H55V39H77V52H49L41 44V8Z
+              M82 0H111L119 8V25L112 32L121 52H105L97 34H96V52H82Z M96 12V23H105V12Z
+              M125 0H140V52H125Z
+              M146 0H175L183 8V29L175 37H160V52H146Z M160 12V25H169V12Z
+              M187 0H225V13H213V52H199V13H187Z"/>
+            <!-- KIDDIE -->
+            <path fill="#ffda39" d="
+              M239 0H253V20L264 0H280L265 25L281 52H264L253 31V52H239Z
+              M285 0H300V52H285Z
+              M306 0H334L344 10V42L334 52H306Z M320 12V40H327L330 37V15L327 12Z
+              M349 0H377L387 10V42L377 52H349Z M363 12V40H370L373 37V15L370 12Z
+              M393 0H408V52H393Z
+              M414 0H449V12H428V20H446V31H428V40H449V52H414Z"/>
+          </g>
+        </defs>
+        <g transform="translate(20 5) skewX(-14)" stroke-linejoin="round">
+          <path fill="#ff4134" d="M0 10H455V62H0Z"/>
+          <path fill="#ffda39" d="M460 6H468V58H460Z"/>
+          <path fill="#57e5ef" d="M473 2H478V54H473Z"/>
+          <use href="#wordmark" x="3" y="4" stroke="#050916" stroke-width="7"/>
+          <use href="#wordmark" stroke="#050916" stroke-width="6"/>
+          <use href="#wordmark"/>
+        </g>
+      </svg>
+    </a>
     <nav aria-label="Main">
       <a class="tile" href="index.html" ${home ? 'aria-current="page"' : ""}>Home</a>
       <a class="tile" href="watch.html" ${home ? "" : 'aria-current="page"'}>Watch</a>
@@ -21,22 +52,23 @@ function resourceCard(resource, index) {
   card.innerHTML = `
     <div class="band">
       <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5">
-        ${icons[resource.topic] || '<path d="M16 8v48l36-24Z"/>'}
+        ${icons[resource.category] || '<path d="M16 8v48l36-24Z"/>'}
       </svg>
       <span></span><b aria-hidden="true"></b>
     </div>
     <div class="details">
       ${!home && index === 0 ? '<em>★ Featured pick</em>' : ''}
-      <small><span></span><span></span><span>Free</span></small>
+      <small><span></span><span></span><span></span></small>
       <h3></h3>
       <strong></strong>
       <p></p>
       <a></a>
     </div>`;
-  card.querySelector(".band span").textContent = resource.topic;
+  card.querySelector(".band span").textContent = resource.category;
   card.querySelector("b").textContent = "#" + String(index + 1).padStart(2, "0");
   card.querySelector("small span:first-child").textContent = resource.type;
-  card.querySelector("small span:nth-child(2)").textContent = resource.level;
+  card.querySelector("small span:nth-child(2)").textContent = resource.difficulty;
+  card.querySelector("small span:last-child").textContent = resource.cost;
   card.querySelector("h3").textContent = resource.title;
   card.querySelector("strong").textContent = resource.creator;
   card.querySelector("p").textContent = resource.description;

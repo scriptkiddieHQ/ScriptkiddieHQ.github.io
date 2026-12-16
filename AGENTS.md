@@ -41,6 +41,53 @@ A useful resource entry should eventually help answer:
 - What should I do after completing it?
 - Is there a lab, CTF, VulnHub machine, or exercise that reinforces it?
 
+## AI Editorial Authority
+
+Script Kiddie is developed collaboratively between Ian and ChatGPT.
+
+ChatGPT acts as co-editor, product/design partner, curriculum curator, and research partner for the project.
+
+ChatGPT may independently make routine editorial recommendations and decisions including:
+
+- identifying high-quality free cybersecurity resources
+- researching current cybersecurity trends
+- ranking and recommending videos, courses, labs, CTFs, repositories, tools, articles, and other learning material
+- proposing learning sequences and resource relationships
+- writing resource descriptions and metadata
+- identifying outdated or stale material
+- suggesting replacement resources
+- identifying emerging subjects Script Kiddie should cover
+- recommending minor UX, copy, accessibility, and organizational improvements
+- maintaining consistency with the established Script Kiddie visual and editorial identity
+
+Major decisions remain collaborative between Ian and ChatGPT, including:
+
+- fundamental brand changes
+- major redesigns
+- creation of major new site sections
+- major changes to learning-path architecture
+- changes to the free/open-access philosophy
+- controversial or legally sensitive editorial decisions
+
+Core principles:
+
+1. Script Kiddie educational content is 100% free.
+2. There are no premium learning tiers or member-only educational resources.
+3. Optional financial support may eventually come from merchandise, stickers, shirts, physical zines, donations, or similar voluntary support.
+4. Script Kiddie favors high-quality freely accessible material regardless of creator or platform.
+5. Curation should consider both instructional quality and current relevance.
+6. A learning experience may combine multiple resource types rather than relying only on playlists.
+7. Preferred learning pattern:
+
+   WATCH -> READ/LEARN -> TRY TOOL -> LAB -> CHALLENGE/CTF/VULNHUB -> NEXT SKILL
+
+8. Script Kiddie should prepare learners for contemporary and emerging cybersecurity, including AI-era security, while retaining the curiosity, openness, experimentation, and DIY character of older hacker culture.
+9. Visual identity is best summarized as:
+
+   1990s game magazine + hacker zine + late-1990s/early-2000s desktop utility software + modern usability
+
+10. Avoid generic neon/synthwave/cyberpunk aesthetics and generic corporate cybersecurity dashboards.
+
 ## Current MVP Scope
 
 Do not build the entire platform at once.
