@@ -56,9 +56,42 @@ const actionLabels = {
   ctf: "Open challenge"
 };
 
+function externalUrl(value) {
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function youtubeEmbed(value) {
+  const url = externalUrl(value);
+  if (!url || url.port || url.username || url.password) return null;
+
+  let id;
+  if (url.hostname === "youtu.be") {
+    id = url.pathname.slice(1);
+  } else if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)) {
+    id = url.pathname === "/watch"
+      ? url.searchParams.get("v")
+      : url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]+)\/?$/)?.[1];
+  }
+  return id && /^[\w-]{11}$/.test(id) ? "https://www.youtube.com/embed/" + id : null;
+}
+
 function setResourceLink(link, resource) {
-  link.href = resource.url;
-  link.textContent = (actionLabels[resource.type] || "Open resource") + " ↗";
+  const url = externalUrl(resource.url);
+  if (!url) {
+    link.removeAttribute("href");
+    link.removeAttribute("aria-label");
+    link.textContent = "Link unavailable";
+    return;
+  }
+  link.href = url.href;
+  const label = resource.type === "video" && !youtubeEmbed(resource.url)
+    ? "Open video" : actionLabels[resource.type];
+  link.textContent = (label || "Open resource") + " ↗";
   link.setAttribute("aria-label", link.textContent + " — " + resource.title);
 }
 
@@ -105,6 +138,29 @@ function resourceCard(resource, index) {
   return card;
 }
 
+function renderMedia(deck, resource) {
+  const screen = deck.querySelector(".player-window");
+  const fallback = screen.querySelector("div");
+  const link = deck.querySelector(".deck-action");
+  const src = resource.type === "video" && youtubeEmbed(resource.url);
+  screen.querySelector("iframe")?.remove();
+  setResourceLink(link, resource);
+  fallback.hidden = Boolean(src);
+  if (!src) {
+    fallback.append(link);
+    return;
+  }
+
+  // Keep a direct link available even when YouTube blocks embedded playback.
+  deck.querySelector(".player-info").append(link);
+  const frame = document.createElement("iframe");
+  frame.title = "YouTube video — " + resource.title;
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  frame.allowFullscreen = true;
+  frame.src = src;
+  screen.append(frame);
+}
+
 function renderMediaDeck(deck, resource, byId) {
   function relatedTitles(ids, fallback) {
     return ids.map(id => byId.get(id)?.title).filter(Boolean).join(" · ") || fallback;
@@ -121,13 +177,14 @@ function renderMediaDeck(deck, resource, byId) {
   for (const element of deck.querySelectorAll("[data-field]")) {
     element.textContent = fields[element.dataset.field];
   }
-  setResourceLink(deck.querySelector(".deck-action"), resource);
+  renderMedia(deck, resource);
   deck.hidden = false;
 }
 
 function connectWatchCards(deck, cards, resources) {
   const byId = new Map(resources.map(resource => [resource.id, resource]));
   function select(index) {
+    if (cards[index].classList.contains("selected")) return;
     cards.forEach((card, i) => {
       card.classList.toggle("selected", i === index);
       card.querySelector("button").setAttribute("aria-pressed", String(i === index));
