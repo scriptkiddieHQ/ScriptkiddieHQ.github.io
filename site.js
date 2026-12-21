@@ -41,10 +41,17 @@ document.querySelector("header").innerHTML = `
 
 // Decorative artwork for the category strips.
 const icons = {
-  Networking: '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M10 24h44M10 40h44"/>',
+  networking: '<circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="11" ry="24"/><path d="M10 24h44M10 40h44"/>',
   Cryptography: '<circle cx="20" cy="23" r="14"/><path d="M31 32l24 24m-9-9 8-8M38 39l6-6" stroke-width="8"/><circle cx="17" cy="20" r="3"/>',
   Privacy: '<path d="M17 29V19a15 15 0 0 1 30 0v10"/><rect x="10" y="27" width="44" height="31" rx="4"/><path d="M32 39v8" stroke-width="8"/>',
   Foundations: '<rect x="12" y="12" width="40" height="40"/><path d="M24 4v8m16-8v8M24 52v8m16-8v8M4 24h8m-8 16h8m40-16h8m-8 16h8"/><rect x="24" y="24" width="16" height="16"/>'
+};
+
+const actionLabels = {
+  video: "Watch on YouTube",
+  course: "Open course",
+  tool: "Open tool guide",
+  lab: "Start challenge"
 };
 
 function resourceCard(resource, index) {
@@ -65,7 +72,13 @@ function resourceCard(resource, index) {
       <a></a>
     </div>`;
   card.querySelector(".band span").textContent = resource.category;
-  card.querySelector("b").textContent = "#" + String(index + 1).padStart(2, "0");
+  const optional = resource.tags.includes("optional");
+  card.querySelector("b").textContent = optional ? "★" : "#" + String(index + 1).padStart(2, "0");
+  if (optional) {
+    const badge = document.createElement("em");
+    badge.textContent = "Optional deep dive";
+    card.querySelector(".details").prepend(badge);
+  }
   card.querySelector("small span:first-child").textContent = resource.type;
   card.querySelector("small span:nth-child(2)").textContent = resource.difficulty;
   card.querySelector("small span:last-child").textContent = resource.cost;
@@ -73,12 +86,16 @@ function resourceCard(resource, index) {
   card.querySelector("strong").textContent = resource.creator;
   card.querySelector("p").textContent = resource.description;
 
-  // Sample entries use a search until a direct video or playlist URL is supplied.
   const link = card.querySelector("a");
-  const query = encodeURIComponent(resource.creator + " " + resource.title);
-  link.href = resource.url || "https://www.youtube.com/results?search_query=" + query;
-  link.textContent = resource.url ? "Watch on YouTube ↗" : "Find on YouTube ↗";
+  link.href = resource.url;
+  link.textContent = (actionLabels[resource.type] || "Open resource") + " ↗";
   link.setAttribute("aria-label", link.textContent + " — " + resource.title);
+  if (resource.id === "wireshark-sample-captures") {
+    const samples = document.createElement("a");
+    samples.href = "https://wiki.wireshark.org/samplecaptures";
+    samples.textContent = "Sample captures (http.cap) ↗";
+    link.after(samples);
+  }
   return card;
 }
 
@@ -100,7 +117,7 @@ async function loadResources() {
     const response = await fetch("resources.json");
     if (!response.ok) throw new Error(response.statusText);
     const resources = await response.json();
-    const picks = home ? resources.slice(0, 3) : resources;
+    const picks = home ? resources.filter(resource => resource.tags.includes("core")).slice(0, 3) : resources;
     grid.replaceChildren(...picks.map(resourceCard));
     const deck = document.querySelector(".player");
     if (deck && picks.length) renderMediaDeck(deck, picks[0]);
