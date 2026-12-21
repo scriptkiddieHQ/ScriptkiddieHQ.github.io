@@ -49,10 +49,18 @@ const icons = {
 
 const actionLabels = {
   video: "Watch on YouTube",
+  playlist: "Watch playlist",
   course: "Open course",
-  tool: "Open tool guide",
-  lab: "Start challenge"
+  tool: "Open tool",
+  lab: "Start lab",
+  ctf: "Open challenge"
 };
+
+function setResourceLink(link, resource) {
+  link.href = resource.url;
+  link.textContent = (actionLabels[resource.type] || "Open resource") + " ↗";
+  link.setAttribute("aria-label", link.textContent + " — " + resource.title);
+}
 
 function resourceCard(resource, index) {
   const card = document.createElement("article");
@@ -87,9 +95,7 @@ function resourceCard(resource, index) {
   card.querySelector("p").textContent = resource.description;
 
   const link = card.querySelector("a");
-  link.href = resource.url;
-  link.textContent = (actionLabels[resource.type] || "Open resource") + " ↗";
-  link.setAttribute("aria-label", link.textContent + " — " + resource.title);
+  setResourceLink(link, resource);
   if (resource.id === "wireshark-sample-captures") {
     const samples = document.createElement("a");
     samples.href = "https://wiki.wireshark.org/samplecaptures";
@@ -99,16 +105,56 @@ function resourceCard(resource, index) {
   return card;
 }
 
-function renderMediaDeck(deck, resource) {
+function renderMediaDeck(deck, resource, byId) {
+  function relatedTitles(ids, fallback) {
+    return ids.map(id => byId.get(id)?.title).filter(Boolean).join(" · ") || fallback;
+  }
+
   const fields = {
     ...resource,
     runtime: resource.estimated_minutes == null ? "Not listed" : resource.estimated_minutes + " min",
-    topics: resource.topics.join(", ")
+    topics: resource.topics.join(", "),
+    next: relatedTitles(resource.next, "Coming next"),
+    practice: relatedTitles(resource.practice, "Not assigned"),
+    paths: resource.paths.map(id => id.replaceAll("-", " ")).join(" · ") || "Not assigned"
   };
   for (const element of deck.querySelectorAll("[data-field]")) {
     element.textContent = fields[element.dataset.field];
   }
+  setResourceLink(deck.querySelector(".deck-action"), resource);
   deck.hidden = false;
+}
+
+function connectWatchCards(deck, cards, resources) {
+  const byId = new Map(resources.map(resource => [resource.id, resource]));
+  function select(index) {
+    cards.forEach((card, i) => {
+      card.classList.toggle("selected", i === index);
+      card.querySelector("button").setAttribute("aria-pressed", String(i === index));
+    });
+    renderMediaDeck(deck, resources[index], byId);
+  }
+
+  cards.forEach((card, index) => {
+    const heading = card.querySelector("h3");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = resources[index].title;
+    button.setAttribute("aria-label", "Show in Media Deck — " + resources[index].title);
+    button.setAttribute("aria-controls", deck.id);
+    heading.replaceChildren(button);
+    for (const link of card.querySelectorAll("a")) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    card.addEventListener("click", event => {
+      if (event.target.closest("a")) return;
+      select(index);
+      deck.focus({ preventScroll: true });
+      deck.scrollIntoView({ block: "nearest" });
+    });
+  });
+  select(0);
 }
 
 async function loadResources() {
@@ -118,9 +164,10 @@ async function loadResources() {
     if (!response.ok) throw new Error(response.statusText);
     const resources = await response.json();
     const picks = home ? resources.filter(resource => resource.tags.includes("core")).slice(0, 3) : resources;
-    grid.replaceChildren(...picks.map(resourceCard));
+    const cards = picks.map(resourceCard);
+    grid.replaceChildren(...cards);
     const deck = document.querySelector(".player");
-    if (deck && picks.length) renderMediaDeck(deck, picks[0]);
+    if (deck && picks.length) connectWatchCards(deck, cards, picks);
   } catch (error) {
     grid.textContent = location.protocol === "file:"
       ? "Preview this site through a local web server to load the video picks."

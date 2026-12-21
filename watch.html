@@ -16,7 +16,7 @@
         <h1>Watch<span>.</span></h1>
         <p><strong>Follow the Packet</strong><br>Watch how data travels, build a network, then inspect a capture in Wireshark. Finish with the UNG challenge.</p>
       </div>
-      <aside class="player" aria-label="Script Kiddie media deck preview" hidden>
+      <aside class="player" id="media-deck" aria-labelledby="deck-title" tabindex="-1" hidden>
         <div class="player-title">SCRIPT KIDDIE <span>// MEDIA DECK</span></div>
         <div class="player-body">
           <div class="player-window">
@@ -26,25 +26,27 @@
                 <path stroke="#ffc456" d="M56 12V8M66 8V2M106 14V10"/>
                 <path stroke="#101722" stroke-width="2" d="M0 6H132M0 12H132M0 18H132M0 24H132M0 30H132M0 36H132"/>
               </svg>
-              Playback coming soon
+              <a class="deck-action" target="_blank" rel="noopener noreferrer"></a>
             </div>
           </div>
           <div class="player-info">
-            <span>Featured preview</span>
-            <strong data-field="title"></strong>
+            <span data-field="type"></span>
+            <strong id="deck-title" data-field="title"></strong>
             <div data-field="creator"></div>
           </div>
         </div>
+        <div class="deck-description" data-field="description"></div>
         <dl class="player-meta">
           <div><dt>Category</dt><dd data-field="category"></dd></div>
           <div><dt>Difficulty</dt><dd data-field="difficulty"></dd></div>
-          <div><dt>Runtime</dt><dd data-field="runtime"></dd></div>
+          <div><dt>Est. time</dt><dd data-field="runtime"></dd></div>
           <div><dt>Cost</dt><dd data-field="cost"></dd></div>
           <div><dt>Topics</dt><dd data-field="topics"></dd></div>
         </dl>
-        <!-- Reserved for future resource and path relationships. -->
-        <div class="player-status" aria-hidden="true">
-          <span>Next</span><span>Practice</span><span>Part of path</span>
+        <div class="player-status">
+          <span>Next <b data-field="next"></b></span>
+          <span>Practice <b data-field="practice"></b></span>
+          <span>Part of path <b data-field="paths"></b></span>
         </div>
       </aside>
     </div>
