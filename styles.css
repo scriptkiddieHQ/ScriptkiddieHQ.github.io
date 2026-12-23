@@ -396,6 +396,11 @@ h3 { margin: 9px 0 4px; font-size: 1.4rem; line-height: 1.1; letter-spacing: -.0
   text-decoration: none;
 }
 .details a:hover { background: var(--accent); }
+.details .supplementary-link, .deck-description .supplementary-link {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+}
 .details em { margin: 0 10px 12px 0; }
 [data-page="watch"] article:first-child {
   grid-column: 1 / -1;

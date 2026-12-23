@@ -95,6 +95,20 @@ function setResourceLink(link, resource) {
   link.setAttribute("aria-label", link.textContent + " — " + resource.title);
 }
 
+function appendSupplementaryLinks(container, resource) {
+  for (const item of resource.supplementary_links ?? []) {
+    const url = externalUrl(item.url);
+    if (!url || !item.label) continue;
+    const link = document.createElement("a");
+    link.className = "supplementary-link";
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = item.label + " ↗";
+    container.append(link);
+  }
+}
+
 function resourceCard(resource, index) {
   const card = document.createElement("article");
   card.innerHTML = `
@@ -129,12 +143,7 @@ function resourceCard(resource, index) {
 
   const link = card.querySelector("a");
   setResourceLink(link, resource);
-  if (resource.id === "wireshark-sample-captures") {
-    const samples = document.createElement("a");
-    samples.href = "https://wiki.wireshark.org/samplecaptures";
-    samples.textContent = "Sample captures (http.cap) ↗";
-    link.after(samples);
-  }
+  appendSupplementaryLinks(card.querySelector(".details"), resource);
   return card;
 }
 
@@ -204,6 +213,8 @@ function renderMediaDeck(deck, resource) {
   for (const element of deck.querySelectorAll("[data-field]")) {
     element.textContent = fields[element.dataset.field];
   }
+  // The description is reset above on each selection.
+  appendSupplementaryLinks(deck.querySelector(".deck-description"), resource);
   renderMedia(deck, resource);
   deck.hidden = false;
 }

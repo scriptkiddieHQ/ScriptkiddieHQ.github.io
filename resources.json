@@ -11,7 +11,7 @@
     "cost": "free",
     "description": "Follow a packet from host to host and see how ARP tables, MAC address tables, routing tables, switches, and routers work together to move data across a network.",
     "prerequisites": [],
-    "estimated_minutes": 25,
+    "estimated_minutes": 27,
     "practice": ["cisco-packet-tracer-start"],
     "next": ["cisco-packet-tracer-start"],
     "paths": ["networking-follow-the-packet"],
@@ -28,7 +28,7 @@
     "topics": ["Packet Tracer", "network simulation", "network devices", "home networks"],
     "difficulty": "beginner",
     "cost": "free",
-    "description": "Learn Cisco Packet Tracer and build a simulated home network without requiring physical networking hardware.",
+    "description": "Learn Cisco Packet Tracer and build a simulated home network without requiring physical networking hardware. Free enrollment requires a Cisco account.",
     "prerequisites": ["pn-follow-the-packet"],
     "estimated_minutes": 120,
     "practice": ["cisco-packet-tracer-explore"],
@@ -47,7 +47,7 @@
     "topics": ["Packet Tracer", "branch networks", "network devices", "connectivity", "packets", "network monitoring"],
     "difficulty": "beginner",
     "cost": "free",
-    "description": "Build and manage a simulated branch-office network, verify connectivity, and observe how packets travel through the network.",
+    "description": "Build and manage a simulated branch-office network, verify connectivity, and observe how packets travel through the network. Free enrollment requires a Cisco account.",
     "prerequisites": ["cisco-packet-tracer-start"],
     "estimated_minutes": 180,
     "practice": ["wireshark-sample-captures"],
@@ -73,7 +73,13 @@
     "next": ["ung-traffic-challenge"],
     "paths": ["networking-follow-the-packet"],
     "tags": ["hands-on", "tool", "packet-analysis", "networking", "core"],
-    "status": "approved"
+    "status": "approved",
+    "supplementary_links": [
+      {
+        "label": "Sample captures (http.cap)",
+        "url": "https://wiki.wireshark.org/samplecaptures"
+      }
+    ]
   },
   {
     "id": "ung-traffic-challenge",
@@ -130,26 +136,36 @@
     "next": ["kr-dns-lab"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "dns", "name-resolution", "caching"],
-    "status": "review"
+    "status": "approved"
   },
   {
     "id": "kr-dns-lab",
     "title": "Wireshark Lab — DNS v9.0",
     "creator": "James Kurose and Keith Ross",
-    "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+    "url": "https://www-net.cs.umass.edu/wireshark-labs/Wireshark_DNS_v9.pdf",
     "type": "lab",
     "category": "networking",
     "topics": ["DNS queries", "DNS responses", "Wireshark", "packet analysis"],
     "difficulty": "beginner",
     "cost": "free",
-    "description": "Compare DNS queries with their responses in Wireshark. Select the ninth-edition DNS lab PDF and trace files from the authors’ official lab collection.",
+    "description": "Compare DNS queries with their responses in Wireshark. Open the ninth-edition lab PDF and download the packet captures below.",
     "prerequisites": ["networking-dns-http"],
     "estimated_minutes": 45,
     "practice": [],
     "next": ["nd-tcp-handshake"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "dns", "wireshark", "packet-analysis"],
-    "status": "review"
+    "status": "approved",
+    "supplementary_links": [
+      {
+        "label": "Download packet captures",
+        "url": "https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip"
+      },
+      {
+        "label": "Official lab collection",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php"
+      }
+    ]
   },
   {
     "id": "nd-tcp-handshake",
@@ -163,31 +179,41 @@
     "cost": "free",
     "description": "Follow the three-way handshake that establishes a TCP connection and learn what the SYN, ACK, FIN, and RST flags mean.",
     "prerequisites": ["kr-dns-lab"],
-    "estimated_minutes": 7,
+    "estimated_minutes": 6,
     "practice": ["kr-tcp-lab"],
     "next": ["kr-tcp-lab"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "tcp", "handshake", "tcp-flags"],
-    "status": "review"
+    "status": "approved"
   },
   {
     "id": "kr-tcp-lab",
     "title": "Wireshark Lab — TCP v9.0",
     "creator": "James Kurose and Keith Ross",
-    "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+    "url": "https://www-net.cs.umass.edu/wireshark-labs/Wireshark_TCP_v9.pdf",
     "type": "lab",
     "category": "networking",
     "topics": ["TCP", "transport protocols", "packet analysis"],
     "difficulty": "intermediate",
     "cost": "free",
-    "description": "Examine transport-layer traffic through TCP packet analysis in Wireshark. Select the ninth-edition TCP lab PDF and trace files from the authors’ official lab collection.",
+    "description": "Examine transport-layer traffic through TCP packet analysis in Wireshark. Open the ninth-edition lab PDF and download the packet captures below.",
     "prerequisites": ["nd-tcp-handshake"],
     "estimated_minutes": 60,
     "practice": [],
     "next": ["mdn-http-overview"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "tcp", "wireshark", "packet-analysis"],
-    "status": "review"
+    "status": "approved",
+    "supplementary_links": [
+      {
+        "label": "Download packet captures",
+        "url": "https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip"
+      },
+      {
+        "label": "Official lab collection",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php"
+      }
+    ]
   },
   {
     "id": "mdn-http-overview",
@@ -206,26 +232,36 @@
     "next": ["kr-http-lab"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "http", "requests", "responses"],
-    "status": "review"
+    "status": "approved"
   },
   {
     "id": "kr-http-lab",
     "title": "Wireshark Lab — HTTP v9.0",
     "creator": "James Kurose and Keith Ross",
-    "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+    "url": "https://www-net.cs.umass.edu/wireshark-labs/Wireshark_HTTP_v9.0.pdf",
     "type": "lab",
     "category": "networking",
     "topics": ["HTTP", "Wireshark", "web traffic", "packet analysis"],
     "difficulty": "beginner",
     "cost": "free",
-    "description": "Inspect HTTP web traffic in Wireshark. Select the ninth-edition HTTP lab PDF and trace files from the authors’ official lab collection.",
+    "description": "Inspect HTTP web traffic in Wireshark. Open the ninth-edition lab PDF and download the packet captures below.",
     "prerequisites": ["mdn-http-overview"],
     "estimated_minutes": 60,
     "practice": [],
     "next": ["cf-tls-handshake"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "http", "wireshark", "packet-analysis"],
-    "status": "review"
+    "status": "approved",
+    "supplementary_links": [
+      {
+        "label": "Download packet captures",
+        "url": "https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip"
+      },
+      {
+        "label": "Official lab collection",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php"
+      }
+    ]
   },
   {
     "id": "cf-tls-handshake",
@@ -237,33 +273,43 @@
     "topics": ["TLS", "HTTPS", "certificates", "encryption", "authentication"],
     "difficulty": "beginner",
     "cost": "free",
-    "description": "Learn how the TLS handshake uses certificates for authentication and establishes encryption for HTTPS.",
+    "description": "Learn how certificates and encryption protect HTTPS. This article focuses on the TLS handshake over TCP. HTTP/3 uses QUIC instead of TCP.",
     "prerequisites": ["kr-http-lab"],
     "estimated_minutes": 20,
     "practice": ["kr-tls-lab"],
     "next": ["kr-tls-lab"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "tls", "https", "certificates", "handshake"],
-    "status": "review"
+    "status": "approved"
   },
   {
     "id": "kr-tls-lab",
     "title": "Wireshark Lab — TLS v9.0",
     "creator": "James Kurose and Keith Ross",
-    "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php",
+    "url": "https://www-net.cs.umass.edu/wireshark-labs/Wireshark_TLS_v9.pdf",
     "type": "lab",
     "category": "networking",
     "topics": ["TLS", "encrypted traffic", "Wireshark", "packet analysis"],
     "difficulty": "intermediate",
     "cost": "free",
-    "description": "Examine encrypted TLS traffic in Wireshark. Select the ninth-edition TLS lab PDF and trace files from the authors’ official lab collection.",
+    "description": "Examine encrypted TLS traffic in Wireshark. Open the ninth-edition lab PDF and download the packet captures below.",
     "prerequisites": ["cf-tls-handshake"],
     "estimated_minutes": 60,
     "practice": [],
     "next": ["networking-web-security"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["core", "networking", "tls", "wireshark", "packet-analysis"],
-    "status": "review"
+    "status": "approved",
+    "supplementary_links": [
+      {
+        "label": "Download packet captures",
+        "url": "https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip"
+      },
+      {
+        "label": "Official lab collection",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/wireshark.php"
+      }
+    ]
   },
   {
     "id": "mdn-http-messages",
@@ -282,6 +328,25 @@
     "next": ["kr-http-lab"],
     "paths": ["networking-behind-the-browser"],
     "tags": ["optional", "networking", "http", "headers", "status-codes", "deep-dive"],
-    "status": "review"
+    "status": "approved"
+  },
+  {
+    "id": "kr-networking-knowledge-checks",
+    "title": "Computer Networking — Knowledge Checks",
+    "creator": "James Kurose and Keith Ross",
+    "url": "https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/index.php",
+    "type": "article",
+    "category": "networking",
+    "topics": ["DNS", "HTTP", "TCP", "networking fundamentals"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Reinforce networking concepts using the authors' freely accessible online knowledge checks.",
+    "prerequisites": ["kr-tls-lab"],
+    "estimated_minutes": null,
+    "practice": [],
+    "next": ["networking-web-security"],
+    "paths": ["networking-behind-the-browser"],
+    "tags": ["optional", "knowledge-check", "networking"],
+    "status": "approved"
   }
 ]
