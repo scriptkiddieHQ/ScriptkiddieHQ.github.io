@@ -277,7 +277,7 @@ h1 span { font-size: 1.12em; }
 .player-meta dd::first-letter { text-transform: uppercase; }
 .player-meta [data-field="cost"] { color: #a6e4b1; }
 .player-status { flex-wrap: wrap; margin-top: 8px; }
-.player-status span, .deck-action {
+.player-status > *, .deck-action {
   padding: 4px 12px;
   color: #20293a;
   background: linear-gradient(#e1e4e8, #a2adbc);
@@ -287,7 +287,17 @@ h1 span { font-size: 1.12em; }
 }
 .deck-action { display: inline-block; text-transform: uppercase; }
 .deck-description { margin: 8px 0; font-weight: normal; }
-.player-status span { flex: 1 1 140px; }
+.player-status > * { flex: 1 1 140px; }
+.player-status button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.player-status button b { text-decoration: underline; }
+.player-status button:hover { background: #d2f4fa; }
+.player-status button:focus-visible { outline: 3px solid var(--yellow); }
 .player-status b {
   display: block;
   text-transform: none;
@@ -313,7 +323,7 @@ h1 span { font-size: 1.12em; }
 .selected h3 button::before { content: "▶ "; color: #1746bf; }
 @container (max-width: 440px) {
   .player-body { grid-template-columns: 1fr; gap: 6px; }
-  .player-status span { flex-basis: 100%; padding-inline: 6px; }
+  .player-status > * { flex-basis: 100%; padding-inline: 6px; }
 }
 .section-title { margin: 24px 0 14px; gap: 10px; }
 .section-title::after {

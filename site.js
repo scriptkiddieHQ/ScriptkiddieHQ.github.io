@@ -161,17 +161,44 @@ function renderMedia(deck, resource) {
   screen.append(frame);
 }
 
-function renderMediaDeck(deck, resource, byId) {
-  function relatedTitles(ids, fallback) {
-    return ids.map(id => byId.get(id)?.title).filter(Boolean).join(" · ") || fallback;
+function renderRelationships(deck, resource, byId, activate) {
+  const status = deck.querySelector(".player-status");
+  const path = status.querySelector("[data-field=paths]").parentElement;
+  status.replaceChildren(path);
+
+  function addPanel(label, id) {
+    const target = byId.get(id);
+    const panel = document.createElement(target ? "button" : "span");
+    const title = document.createElement("b");
+    title.textContent = target ? target.title : (id ? "Coming soon" : "Not assigned");
+    panel.append(label, title);
+    if (target) {
+      panel.type = "button";
+      panel.setAttribute("aria-controls", deck.id);
+      panel.addEventListener("click", () => activate(target));
+    }
+    path.before(panel);
   }
 
+  const next = new Set(resource.next);
+  const practice = new Set(resource.practice);
+  next.delete(resource.id);
+  practice.delete(resource.id);
+  if (!next.size) addPanel("Next");
+  for (const id of next) {
+    addPanel(practice.has(id) ? "Next + Practice" : "Next", id);
+  }
+  if (!practice.size) addPanel("Practice");
+  for (const id of practice) {
+    if (!next.has(id)) addPanel("Practice", id);
+  }
+}
+
+function renderMediaDeck(deck, resource) {
   const fields = {
     ...resource,
     runtime: resource.estimated_minutes == null ? "Not listed" : resource.estimated_minutes + " min",
     topics: resource.topics.join(", "),
-    next: relatedTitles(resource.next, "Coming next"),
-    practice: relatedTitles(resource.practice, "Not assigned"),
     paths: resource.paths.map(id => id.replaceAll("-", " ")).join(" · ") || "Not assigned"
   };
   for (const element of deck.querySelectorAll("[data-field]")) {
@@ -189,7 +216,14 @@ function connectWatchCards(deck, cards, resources) {
       card.classList.toggle("selected", i === index);
       card.querySelector("button").setAttribute("aria-pressed", String(i === index));
     });
-    renderMediaDeck(deck, resources[index], byId);
+    renderMediaDeck(deck, resources[index]);
+    renderRelationships(deck, resources[index], byId, activate);
+  }
+
+  function activate(resource) {
+    select(resources.indexOf(resource));
+    deck.focus({ preventScroll: true });
+    deck.scrollIntoView({ block: "nearest" });
   }
 
   cards.forEach((card, index) => {
@@ -206,9 +240,7 @@ function connectWatchCards(deck, cards, resources) {
     }
     card.addEventListener("click", event => {
       if (event.target.closest("a")) return;
-      select(index);
-      deck.focus({ preventScroll: true });
-      deck.scrollIntoView({ block: "nearest" });
+      activate(resources[index]);
     });
   });
   select(0);
@@ -219,7 +251,7 @@ async function loadResources() {
   try {
     const response = await fetch("resources.json");
     if (!response.ok) throw new Error(response.statusText);
-    const resources = await response.json();
+    const resources = (await response.json()).filter(resource => resource.status === "approved");
     const picks = home ? resources.filter(resource => resource.tags.includes("core")).slice(0, 3) : resources;
     const cards = picks.map(resourceCard);
     grid.replaceChildren(...cards);
