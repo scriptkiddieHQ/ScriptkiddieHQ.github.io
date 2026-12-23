@@ -348,5 +348,427 @@
     "paths": ["networking-behind-the-browser"],
     "tags": ["optional", "knowledge-check", "networking"],
     "status": "approved"
+  },
+  {
+    "id": "linux-terminal-shell",
+    "title": "Linux Desktop vs Terminal",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=MgKtdUh8cao&t=2551s&end=3657",
+    "supplementary_links": [
+      {
+        "label": "Learn Linux TV — The Linux Command Line & Bash",
+        "url": "https://www.learnlinux.tv/learn-the-command-line/"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["Linux desktop", "terminal"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Beginner's Guide (2026), chapter 3 (42:31–1:00:57). Compare the desktop and terminal as ways to interact with Linux.",
+    "prerequisites": [],
+    "estimated_minutes": 18,
+    "practice": ["otw-bandit-login"],
+    "next": ["linux-shells-bash"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "enter-the-shell", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-shells-bash",
+    "title": "Linux Shells Explained: Bash & Beyond",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=4xyA0bILFgc&t=0s&end=649",
+    "supplementary_links": [
+      {
+        "label": "Learn Linux TV — The Linux Command Line & Bash",
+        "url": "https://www.learnlinux.tv/learn-the-command-line/"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["shells", "Bash"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Intermediate Guide (2026), chapter 13 (0:00–10:49). An introduction to Bash and other Linux shells.",
+    "prerequisites": ["linux-terminal-shell"],
+    "estimated_minutes": 11,
+    "practice": ["otw-bandit-login"],
+    "next": ["linux-ssh"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "enter-the-shell", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-ssh",
+    "title": "SSH: Remote Linux Administration",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=kyeEBSZnlTI&t=2738s&end=3332",
+    "supplementary_links": [
+      {
+        "label": "OpenBSD — ssh(1)",
+        "url": "https://man.openbsd.org/ssh.1"
+      },
+      {
+        "label": "Official Bandit login instructions",
+        "url": "https://overthewire.org/wargames/bandit/bandit0.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["SSH", "remote login"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Practical Guide (2026), chapter 28 (45:38–55:32). Covers remote access to a Linux system using SSH.",
+    "prerequisites": ["linux-shells-bash"],
+    "estimated_minutes": 10,
+    "practice": ["otw-bandit-login"],
+    "next": ["otw-bandit-login"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "enter-the-shell", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "otw-bandit-login",
+    "title": "Bandit Level 0 — Login",
+    "creator": "OverTheWire",
+    "url": "https://overthewire.org/wargames/bandit/bandit0.html",
+    "supplementary_links": [
+      {
+        "label": "Bandit homepage",
+        "url": "https://overthewire.org/wargames/bandit/"
+      }
+    ],
+    "type": "ctf",
+    "category": "linux",
+    "topics": ["SSH", "remote login"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Use the official Level 0 instructions to sign in to Bandit over SSH.",
+    "prerequisites": ["linux-ssh"],
+    "estimated_minutes": 10,
+    "practice": [],
+    "next": ["linux-files-directories"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "enter-the-shell", "hands-on"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-files-directories",
+    "title": "Files & Directories",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=MgKtdUh8cao&t=4314s&end=4917",
+    "supplementary_links": [
+      {
+        "label": "GNU Bash — cd",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-cd"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["files", "directories"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Beginner's Guide (2026), chapter 5 (1:11:54–1:21:57). Introduces files and directories in Linux.",
+    "prerequisites": ["otw-bandit-login"],
+    "estimated_minutes": 10,
+    "practice": ["otw-bandit-navigation"],
+    "next": ["linux-paths"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "explore", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-paths",
+    "title": "Absolute vs Relative Paths",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=MgKtdUh8cao&t=4917s&end=5475",
+    "supplementary_links": [
+      {
+        "label": "Linux Handbook — Filenames with spaces",
+        "url": "https://linuxhandbook.com/filename-spaces-linux/"
+      },
+      {
+        "label": "GNU Bash — Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["absolute paths", "relative paths"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Beginner's Guide (2026), chapter 6 (1:21:57–1:31:15). Compare absolute and relative filesystem paths.",
+    "prerequisites": ["linux-files-directories"],
+    "estimated_minutes": 9,
+    "practice": ["otw-bandit-navigation"],
+    "next": ["linux-essential-commands"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "explore", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-essential-commands",
+    "title": "Essential Linux Commands",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=MgKtdUh8cao&t=5475s&end=6242",
+    "supplementary_links": [
+      {
+        "label": "Tecmint — Special characters in filenames",
+        "url": "https://www.tecmint.com/special-character-filenames-linux/"
+      },
+      {
+        "label": "Learn Linux TV — How to Use The ls Command on the Linux Command Line",
+        "url": "https://www.learnlinux.tv/how-to-use-the-ls-command-on-the-linux-command-line/"
+      },
+      {
+        "label": "GNU Bash — cd",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-cd"
+      },
+      {
+        "label": "GNU Coreutils — cat",
+        "url": "https://www.gnu.org/software/coreutils/manual/html_node/cat-invocation.html"
+      },
+      {
+        "label": "GNU Coreutils — Common options",
+        "url": "https://www.gnu.org/software/coreutils/manual/html_node/Common-options.html"
+      },
+      {
+        "label": "GNU Bash — Quoting",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Quoting.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["ls", "cd", "cat", "hidden files", "unusual filenames"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Beginner's Guide (2026), chapter 7 (1:31:15–1:44:02). A command overview with supplementary references for listing, changing directories, reading files and handling unusual names.",
+    "prerequisites": ["linux-paths"],
+    "estimated_minutes": 13,
+    "practice": ["otw-bandit-navigation"],
+    "next": ["otw-bandit-navigation"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "explore", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "otw-bandit-navigation",
+    "title": "Bandit — Level 0 to Level 4",
+    "creator": "OverTheWire",
+    "url": "https://overthewire.org/wargames/bandit/bandit1.html",
+    "supplementary_links": [
+      {
+        "label": "Bandit homepage",
+        "url": "https://overthewire.org/wargames/bandit/"
+      }
+    ],
+    "type": "ctf",
+    "category": "linux",
+    "topics": ["navigation", "files", "hidden files", "unusual filenames"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Start at Level 0 and complete the official challenges until you reach Level 4.",
+    "prerequisites": ["linux-essential-commands"],
+    "estimated_minutes": 40,
+    "practice": [],
+    "next": ["linux-permissions"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "explore", "hands-on"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-permissions",
+    "title": "File Permissions & Ownership",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=MgKtdUh8cao&t=8610s&end=9681",
+    "supplementary_links": [
+      {
+        "label": "Linux manual — ls(1)",
+        "url": "https://man7.org/linux/man-pages/man1/ls.1.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["permissions", "ownership"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Beginner's Guide (2026), chapter 11 (2:23:30–2:41:21). Covers Linux file permissions and ownership.",
+    "prerequisites": ["otw-bandit-navigation"],
+    "estimated_minutes": 18,
+    "practice": ["otw-bandit-search"],
+    "next": ["linux-finding-files"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "find-it", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-finding-files",
+    "title": "Finding Files & Investigating the Filesystem",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=kyeEBSZnlTI&t=5975s&end=6585",
+    "supplementary_links": [
+      {
+        "label": "Linuxize — Finding files by type, size, permissions and owner",
+        "url": "https://linuxize.com/post/how-to-find-files-in-linux-using-the-command-line/"
+      },
+      {
+        "label": "Learn Linux TV — File properties with stat",
+        "url": "https://www.learnlinux.tv/how-to-use-the-stat-command-in-linux-complete-guide/"
+      },
+      {
+        "label": "Linux manual — file(1)",
+        "url": "https://man7.org/linux/man-pages/man1/file.1.html"
+      },
+      {
+        "label": "GNU find manual — find(1)",
+        "url": "https://man7.org/linux/man-pages/man1/find.1.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["file identification", "file", "find", "file size", "ownership"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Practical Guide (2026), chapter 33 (1:39:35–1:49:45). Covers filesystem searches. The linked guides cover file identification and searching by size, owner and other properties.",
+    "prerequisites": ["linux-permissions"],
+    "estimated_minutes": 10,
+    "practice": ["otw-bandit-search"],
+    "next": ["otw-bandit-search"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "find-it", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "otw-bandit-search",
+    "title": "Bandit — Level 4 to Level 7",
+    "creator": "OverTheWire",
+    "url": "https://overthewire.org/wargames/bandit/bandit5.html",
+    "supplementary_links": [
+      {
+        "label": "Bandit homepage",
+        "url": "https://overthewire.org/wargames/bandit/"
+      }
+    ],
+    "type": "ctf",
+    "category": "linux",
+    "topics": ["file identification", "file size", "ownership", "find"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Continue from Level 4 and complete the official challenges until you reach Level 7.",
+    "prerequisites": ["linux-finding-files"],
+    "estimated_minutes": 45,
+    "practice": [],
+    "next": ["linux-redirection"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "find-it", "hands-on"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-redirection",
+    "title": "Redirection: stdin, stdout & stderr",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=4xyA0bILFgc&t=2144s&end=2941",
+    "supplementary_links": [
+      {
+        "label": "Learn Linux TV — The Linux Command Line & Bash",
+        "url": "https://www.learnlinux.tv/learn-the-command-line/"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["redirection", "stdin", "stdout", "stderr"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Intermediate Guide (2026), chapter 16 (35:44–49:01). Introduces standard input, output and error streams.",
+    "prerequisites": ["otw-bandit-search"],
+    "estimated_minutes": 13,
+    "practice": ["otw-bandit-extract"],
+    "next": ["linux-pipes"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "extract-and-decode", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-pipes",
+    "title": "Pipes & Command Chaining",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=4xyA0bILFgc&t=2941s&end=3703",
+    "supplementary_links": [],
+    "type": "video",
+    "category": "linux",
+    "topics": ["pipes", "command chaining"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Intermediate Guide (2026), chapter 17 (49:01–1:01:43). Covers pipelines and chaining shell commands.",
+    "prerequisites": ["linux-redirection"],
+    "estimated_minutes": 13,
+    "practice": ["otw-bandit-extract"],
+    "next": ["linux-text-processing"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "extract-and-decode", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "linux-text-processing",
+    "title": "Text Processing with grep, cut, sort, uniq & awk",
+    "creator": "ACW360",
+    "url": "https://www.youtube.com/watch?v=kyeEBSZnlTI&t=6585s&end=7446",
+    "supplementary_links": [
+      {
+        "label": "HowtoForge — strings for beginners",
+        "url": "https://www.howtoforge.com/linux-strings-command/"
+      },
+      {
+        "label": "Baeldung — Base64 encoding and decoding",
+        "url": "https://www.baeldung.com/linux/cli-base64-encode-decode"
+      },
+      {
+        "label": "GNU Binutils — strings",
+        "url": "https://sourceware.org/binutils/docs/binutils/strings.html"
+      },
+      {
+        "label": "Linux manual — base64(1)",
+        "url": "https://man7.org/linux/man-pages/man1/base64.1.html"
+      }
+    ],
+    "type": "video",
+    "category": "linux",
+    "topics": ["grep", "cut", "sort", "uniq", "awk", "strings", "Base64"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Complete Linux for Hackers – Practical Guide (2026), chapter 34 (1:49:45–2:04:06). Covers text processing with five command-line tools. The linked guides cover strings and Base64 encoding and decoding.",
+    "prerequisites": ["linux-pipes"],
+    "estimated_minutes": 14,
+    "practice": ["otw-bandit-extract"],
+    "next": ["otw-bandit-extract"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "extract-and-decode", "instruction"],
+    "status": "approved"
+  },
+  {
+    "id": "otw-bandit-extract",
+    "title": "Bandit — Level 7 to Level 11",
+    "creator": "OverTheWire",
+    "url": "https://overthewire.org/wargames/bandit/bandit8.html",
+    "supplementary_links": [
+      {
+        "label": "Bandit homepage",
+        "url": "https://overthewire.org/wargames/bandit/"
+      }
+    ],
+    "type": "ctf",
+    "category": "linux",
+    "topics": ["grep", "sort", "uniq", "strings", "Base64"],
+    "difficulty": "beginner",
+    "cost": "free",
+    "description": "Continue from Level 7 and complete the official challenges until you reach Level 11.",
+    "prerequisites": ["linux-text-processing"],
+    "estimated_minutes": 60,
+    "practice": [],
+    "next": ["pentesting-first-recon"],
+    "paths": ["linux-command-line"],
+    "tags": ["core", "linux", "command-line", "extract-and-decode", "hands-on"],
+    "status": "approved"
   }
 ]

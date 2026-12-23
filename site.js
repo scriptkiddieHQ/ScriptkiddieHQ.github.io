@@ -65,6 +65,19 @@ function externalUrl(value) {
   }
 }
 
+function timestampSeconds(value) {
+  if (!value) return null;
+  let seconds;
+  if (/^\d+s?$/.test(value)) {
+    seconds = Number(value.replace(/s$/, ""));
+  } else {
+    const parts = value.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:([0-5]?\d)s)?$/);
+    if (!parts) return null;
+    seconds = Number(parts[1] || 0) * 3600 + Number(parts[2] || 0) * 60 + Number(parts[3] || 0);
+  }
+  return Number.isSafeInteger(seconds) ? seconds : null;
+}
+
 function youtubeEmbed(value) {
   const url = externalUrl(value);
   if (!url || url.port || url.username || url.password) return null;
@@ -77,7 +90,16 @@ function youtubeEmbed(value) {
       ? url.searchParams.get("v")
       : url.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]+)\/?$/)?.[1];
   }
-  return id && /^[\w-]{11}$/.test(id) ? "https://www.youtube.com/embed/" + id : null;
+  if (!id || !/^[\w-]{11}$/.test(id)) return null;
+
+  const embed = new URL("https://www.youtube.com/embed/" + id);
+  const params = url.searchParams;
+  const start = timestampSeconds(params.get("start") ?? params.get("t"));
+  const end = timestampSeconds(params.get("end"));
+  if (start !== null) embed.searchParams.set("start", start);
+  // YouTube measures both boundaries from the beginning of the video.
+  if (end !== null && end > (start ?? 0)) embed.searchParams.set("end", end);
+  return embed.href;
 }
 
 function setResourceLink(link, resource) {
@@ -88,8 +110,16 @@ function setResourceLink(link, resource) {
     link.textContent = "Link unavailable";
     return;
   }
+  const embed = resource.type === "video" && youtubeEmbed(resource.url);
   link.href = url.href;
-  const label = resource.type === "video" && !youtubeEmbed(resource.url)
+  if (embed && (url.searchParams.has("start") || url.searchParams.has("t") || url.searchParams.has("end"))) {
+    const player = new URL(embed);
+    const start = player.searchParams.get("start");
+    // The external watch page supports a start time but may ignore an end time.
+    link.href = "https://www.youtube.com/watch?v=" + player.pathname.split("/").pop()
+      + (start === null ? "" : "&t=" + start + "s");
+  }
+  const label = resource.type === "video" && !embed
     ? "Open video" : actionLabels[resource.type];
   link.textContent = (label || "Open resource") + " ↗";
   link.setAttribute("aria-label", link.textContent + " — " + resource.title);
